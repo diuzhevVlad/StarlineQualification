@@ -31,6 +31,10 @@ RUN source /opt/ros/$ROS_DISTRO/setup.bash \
     && apt update \
     && rosdep install --from-paths src --ignore-src -r -y 
 RUN apt install ros-$ROS_DISTRO-rosbag2-storage-mcap tmux -y
+RUN apt install python3-pip -y
+RUN pip install rerun-sdk==0.22.1 
+RUN pip install scikit-learn
+RUN pip install "numpy<2"
 
 # Convenience: pre-source environments
 RUN echo 'source /opt/ros/$ROS_DISTRO/setup.bash' >> /root/.bashrc \
@@ -39,6 +43,9 @@ RUN echo 'source /opt/ros/$ROS_DISTRO/setup.bash' >> /root/.bashrc \
 RUN groupadd -g ${GROUP_ID} ${USERNAME} || true && \
     useradd -m -u ${USER_ID} -g ${GROUP_ID} -s /bin/bash ${USERNAME} || true && \
     mkdir -p /ws && chown -R ${USER_ID}:${GROUP_ID} /ws
+RUN usermod -aG sudo ${USERNAME} \
+    && echo "${USERNAME} ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/${USERNAME} \
+    && chmod 0440 /etc/sudoers.d/${USERNAME}
 USER ${USERNAME}
 
 ENTRYPOINT ["/ros_entrypoint.sh"]
