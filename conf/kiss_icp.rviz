@@ -8,6 +8,7 @@ Panels:
         - /Status1
         - /point_clouds1/OriginalPoints1/Topic1
         - /LiDAR Odometry1/Shape1
+        - /DetectedMarkers1
         - /DetectedMarkers1/Topic1
         - /Map1
       Splitter Ratio: 0.5
@@ -226,16 +227,16 @@ Visualization Manager:
       Shaft Radius: 0.009999999776482582
       Shape: Axes
       Topic:
-        Depth: 5
+        Depth: 1
         Durability Policy: Volatile
         Filter size: 10
         History Policy: Keep Last
         Reliability Policy: Reliable
         Value: /detected_markers
       Value: true
-    - Alpha: 0.699999988079071
+    - Alpha: 0.4000000059604645
       Class: rviz_default_plugins/Map
-      Color Scheme: map
+      Color Scheme: costmap
       Draw Behind: false
       Enabled: true
       Name: Map
@@ -300,7 +301,7 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 22.327564239501953
+      Distance: 29.57657241821289
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
@@ -315,10 +316,10 @@ Visualization Manager:
       Invert Z Axis: true
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 1.5597959756851196
+      Pitch: 1.284796118736267
       Target Frame: odom_lidar
       Value: Orbit (rviz_default_plugins)
-      Yaw: 1.6559243202209473
+      Yaw: 1.6859426498413086
     Saved: ~
 Window Geometry:
   Displays:

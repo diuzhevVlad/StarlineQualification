@@ -22,7 +22,7 @@ kiss_icp_node:
 
     mapping:
       voxel_size: 0.25 # <- optional, default = max_range / 100.0
-      max_points_per_voxel: 1
+      max_points_per_voxel: 2
 
     adaptive_threshold:
       initial_threshold: 2.0
