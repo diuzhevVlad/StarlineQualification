@@ -111,6 +111,8 @@ class CloudToRerunLidarOdom(Node):
         self.int_window = []
         self.pose_pub = self.create_publisher(PoseArray, '/detected_markers', 1)
 
+        self.saved_markers = []
+
 
     def on_odom(self, msg: Odometry):
         self.latest_T_wb = odom_to_T(msg.pose.pose)
@@ -149,21 +151,29 @@ class CloudToRerunLidarOdom(Node):
         if len(P) == 0:
             return
         labels = DBSCAN(eps=0.04, min_samples=50).fit(P).labels_
-        centers = []
         for k in np.unique(labels):
             if k == -1:
                 continue
             pts = P[labels == k]
             if pts.size == 0:
                 continue
-            centers.append(pts.mean(axis=0))
+            center = pts.mean(axis=0)
+
+            to_del = None
+            for j in range(len(self.saved_markers)):
+                if np.linalg.norm(self.saved_markers[j] - center) < 0.5:
+                    to_del = j
+                    break
+            if to_del is not None:
+                self.saved_markers.pop(to_del)
+            self.saved_markers.append(center)
 
         # publish as PoseArray in lidar_odom
-        if centers:
+        if self.saved_markers:
             pa = PoseArray()
             pa.header.frame_id = 'odom_lidar'
             pa.header.stamp = msg.header.stamp
-            for c in centers:
+            for c in self.saved_markers:
                 pose = Pose()
                 pose.position.x, pose.position.y, pose.position.z = float(c[0]), float(c[1]), float(c[2])
                 pose.orientation.w = 1.0  # orientation not defined; identity is fine
