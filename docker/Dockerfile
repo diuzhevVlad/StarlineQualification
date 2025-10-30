@@ -29,7 +29,11 @@ WORKDIR $WS
 RUN source /opt/ros/$ROS_DISTRO/setup.bash \
     && apt update \
     && rosdep install --from-paths src --ignore-src -r -y 
-RUN apt install ros-$ROS_DISTRO-rosbag2-storage-mcap tmux -y
+RUN apt install ros-$ROS_DISTRO-rosbag2-storage-mcap ros-humble-slam-toolbox \
+    ros-$ROS_DISTRO-navigation2 ros-$ROS_DISTRO-nav2-bringup \
+    ros-$ROS_DISTRO-robot-state-publisher ros-$ROS_DISTRO-xacro tmux -y
+
+
 RUN apt install python3-pip -y
 RUN pip install rerun-sdk==0.22.1 
 RUN pip install scikit-learn
